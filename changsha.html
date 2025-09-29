@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>长沙秋游攻略 · 10.2 — 10.5 | 星城美食与橘子洲头</title>
+  <meta name="description" content="长沙 10.2-10.5 深度旅行：湘菜美食、橘子洲头、岳麓山、太平老街，国庆黄金周避坑攻略与本地人推荐。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* 现代化CSS变量系统 */
+    :root {
+      --primary: #f97316;
+      --secondary: #ec4899;
+      --accent: #10b981;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --bg-1: #0c0a09;
+      --bg-2: #1c1917;
+      --bg-3: #292524;
+      --text-1: #fafaf9;
+      --text-2: #d6d3d1;
+      --text-3: #a8a29e;
+      --glass: rgba(28, 25, 23, 0.7);
+      --glass-border: rgba(168, 162, 158, 0.1);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+      --gradient-1: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+      --gradient-2: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-1: #ffffff;
+      --bg-2: #fafaf9;
+      --bg-3: #f5f5f4;
+      --text-1: #1c1917;
+      --text-2: #44403c;
+      --text-3: #78716c;
+      --glass: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(168, 162, 158, 0.2);
+    }
+
+    /* 基础重置 */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-1);
+      color: var(--text-1);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 加载动画 */
+    .loading {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    .loading.fade-out { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--text-3);
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 导航栏 */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 50;
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: var(--bg-2);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      color: var(--text-2);
+      text-decoration: none;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      background: var(--glass);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      width: 20px;
+      height: 2px;
+      background: var(--primary);
+      transform: translateX(-50%);
+    }
+
+    /* 工具栏 */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text-2);
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--primary);
+      background: var(--glass);
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search-input {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 0.5rem;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      color: var(--text-1);
+      font-size: 0.875rem;
+      width: 200px;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+    }
+
+    /* 移动端 */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-1);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .search-input { width: 150px; }
+    }
+
+    /* 主内容 */
+    .main-content {
+      margin-top: 64px;
+      padding: 0 1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 英雄区域 */
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-1);
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--text-1) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-2);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-chips {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .chip {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      color: var(--text-2);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* 按钮系统 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient-1);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--text-1);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-2);
+      transform: translateY(-2px);
+    }
+
+    /* 卡片系统 */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-1);
+      margin: 0;
+    }
+
+    .card-badge {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    .card-content {
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    /* 网格布局 */
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-responsive {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* 章节样式 */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-1);
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-2);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 时间轴 */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--gradient-1);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 3px solid var(--bg-1);
+    }
+
+    /* 浮动操作按钮 */
+    .fab-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 40;
+    }
+
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .fab-secondary {
+      background: var(--glass);
+      color: var(--text-1);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    /* 动画 */
+    .fade-in { animation: fadeIn 0.6s ease; }
+    .slide-up { animation: slideUp 0.6s ease; }
+    .scale-in { animation: scaleIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 列表样式 */
+    .list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--glass-border);
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .main-content { padding: 0 0.5rem; }
+      .hero { padding: 2rem 0; }
+      .section { padding: 2rem 0; }
+      .section-title { font-size: 2rem; }
+      .card { padding: 1rem; }
+      .fab-container { bottom: 1rem; right: 1rem; }
+      .timeline { padding-left: 1rem; }
+    }
+
+    /* 打印样式 */
+    @media print {
+      .navbar, .fab-container { display: none !important; }
+      .main-content { margin-top: 0; }
+      body { background: white !important; color: black !important; }
+      .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    }
+
+    /* 可访问性 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* 滚动条 */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-2); }
+    ::-webkit-scrollbar-thumb { background: var(--text-3); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- 加载动画 -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">
+        <span>🍊</span>
+        长沙星城游
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#itinerary" class="nav-link">行程</a></li>
+        <li><a href="#food" class="nav-link">美食</a></li>
+        <li><a href="#attractions" class="nav-link">景点</a></li>
+        <li><a href="#tips" class="nav-link">攻略</a></li>
+        <li><a href="#gallery" class="nav-link">相册</a></li>
+      </ul>
+
+      <div class="toolbar">
+        <div class="search-container">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" placeholder="搜索攻略..." id="searchInput">
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="main-content">
+    <!-- 英雄区域 -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge fade-in">
+          <span>🍊</span>
+          长沙星城之旅 · 湘菜美食
+        </div>
+        <h1 class="hero-title slide-up">
+          10.2 — 10.5 长沙深度游
+        </h1>
+        <p class="hero-subtitle slide-up">
+          橘子洲头·岳麓山·太平老街·火宫殿<br>
+          星城长沙的湘菜美食与文化深度体验
+        </p>
+        <div class="hero-chips slide-up">
+          <span class="chip">国庆黄金周避坑</span>
+          <span class="chip">湘菜美食地图</span>
+          <span class="chip">本地人推荐</span>
+          <span class="chip">文化深度游</span>
+        </div>
+        <div class="hero-actions scale-in">
+          <a href="#itinerary" class="btn btn-primary">
+            <span>🗺️</span>
+            查看行程
+          </a>
+          <a href="#food" class="btn btn-secondary">
+            <span>🌶️</span>
+            湘菜美食
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日速览 -->
+    <section class="section">
+      <div class="container">
+        <div class="card scale-in">
+          <div class="card-header">
+            <h2 class="card-title">📅 今日速览</h2>
+            <div class="card-badge" id="currentDate">加载中...</div>
+          </div>
+          <div class="card-content">
+            <p id="todayBrief">根据当前日期自动显示当日建议与天气/拥挤提示</p>
+            <div style="margin-top: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="holidayMode">
+                <span>节日模式（更保守的时间安排）</span>
+              </label>
+              <div style="background: var(--bg-2); padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem;">
+                <span>🌡️ 长沙10月气温：18-26°C，建议薄外套</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行程安排 -->
+    <section class="section" id="itinerary">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🗺️ 行程安排</h2>
+          <p class="section-subtitle">4天3夜长沙深度游，体验星城的魅力与湘菜文化</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">10/2（Wed）抵达长沙 | 入住万怡</h3>
+                <div class="card-badge">拥挤指数：中 | 预算：¥200-300</div>
+              </div>
+              <div class="card-content">
+                <p style="color: var(--text-3); margin-bottom: 1rem;">晚上抵达，入住中建万怡酒店，体验长沙夜生活</p>
+                
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--primary);">⏰ 详细时间表</h4>
+                  <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li><strong>18:00-19:30</strong> 🏨 抵达入住中建万怡酒店（长沙市芙蓉区五一大道589号）</li>
+                    <li><strong>19:30-20:00</strong> 🚶 酒店周边熟悉，步行至五一广场</li>
+                    <li><strong>20:00-21:30</strong> 🍜 解放西路宵夜街，体验长沙夜宵文化</li>
+                    <li><strong>21:30-23:00</strong> 🎭 太平老街夜游，感受老长沙风情</li>
+                    <li><strong>23:00+</strong> 🛌 回酒店休息，为明日行程做准备</li>
+                  </ul>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--success);">🍽️ 抵达日美食推荐</h4>
+                  <ul class="list">
+                    <li><strong>文和友老长沙龙虾馆</strong><br>
+                    📍 解放西路188号 | 💰 人均¥80-120<br>
+                    ⭐ 招牌：口味虾、臭豆腐、糖油粑粑<br>
+                    🚇 地铁2号线五一广场站3号出口步行5分钟</li>
+                    <li><strong>火宫殿（坡子街总店）</strong><br>
+                    📍 坡子街127号 | 💰 人均¥60-100<br>
+                    ⭐ 招牌：臭豆腐、糖油粑粑、姊妹团子<br>
+                    📱 营业到深夜，适合宵夜</li>
+                  </ul>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--accent);">💡 抵达日贴士</h4>
+                  <ul class="list">
+                    <li><strong>交通</strong>：黄花机场乘磁浮快线至长沙南站，转地铁2号线至五一广场</li>
+                    <li><strong>酒店位置</strong>：五一商圈核心区域，步行可达多个景点</li>
+                    <li><strong>夜生活</strong>：解放西路酒吧街是长沙夜生活中心</li>
+                    <li><strong>必备APP</strong>：湘行一卡通（地铁公交）、大众点评（美食）</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">10/3（Thu）橘子洲头 + 岳麓山 | 换住希尔顿</h3>
+                <div class="card-badge">拥挤指数：高 | 预算：¥150-250 | 步行：12km</div>
+              </div>
+              <div class="card-content">
+                <p style="color: var(--text-3); margin-bottom: 1rem;">经典长沙一日游，上午橘子洲，下午岳麓山，晚上入住希尔顿</p>
+                
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--primary);">⏰ 详细时间表</h4>
+                  <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li><strong>08:00-09:00</strong> 🌅 早餐：向群锅饺（百年老店）</li>
+                    <li><strong>09:00-12:00</strong> 🍊 橘子洲头游览（含毛泽东青年艺术雕塑）</li>
+                    <li><strong>12:00-13:30</strong> 🍜 午餐：岳麓山下湘菜馆</li>
+                    <li><strong>13:30-17:00</strong> ⛰️ 岳麓山+岳麓书院深度游</li>
+                    <li><strong>17:00-18:00</strong> 🏨 前往希尔顿酒店办理入住</li>
+                    <li><strong>18:00-19:30</strong> 🦆 晚餐：费大厨辣椒炒肉</li>
+                    <li><strong>19:30-21:00</strong> 🌃 湘江夜游或酒店休息</li>
+                  </ul>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--success);">🏮 文化深度解读</h4>
+                  <div style="border-left: 3px solid var(--accent); padding-left: 1rem;">
+                    <p><strong>橘子洲头</strong>：毛泽东《沁园春·长沙》诞生地，"独立寒秋，湘江北去"</p>
+                    <ul class="list" style="margin-top: 0.5rem;">
+                      <li><strong>最佳拍照时间</strong>：上午9-11点，光线柔和不逆光</li>
+                      <li><strong>隐藏看点</strong>：橘园、梅园，春秋两季花开最美</li>
+                      <li><strong>交通秘籍</strong>：地铁2号线橘子洲站，出站即到</li>
+                    </ul>
+                  </div>
+                  
+                  <div style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-top: 1rem;">
+                    <p><strong>岳麓书院</strong>：千年学府，朱熹、张栻曾在此讲学</p>
+                    <ul class="list" style="margin-top: 0.5rem;">
+                      <li><strong>建筑精华</strong>：赫曦台看日出，爱晚亭赏枫叶</li>
+                      <li><strong>文化密码</strong>："惟楚有材，于斯为盛"匾额故事</li>
+                      <li><strong>登山技巧</strong>：南门上山较缓，东门直达索道</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--warning);">⚠️ 国庆避坑指南</h4>
+                  <ul class="list">
+                    <li><strong>橘子洲</strong>：9:00前到达避开人流高峰，携带防晒用品</li>
+                    <li><strong>岳麓山</strong>：选择步行上山，索道排队时间长</li>
+                    <li><strong>停车难</strong>：建议全程地铁+步行，更便捷</li>
+                    <li><strong>天气多变</strong>：山上温差大，带薄外套</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">10/4（Fri）湖南省博物馆 + IFS + 夜游湘江</h3>
+                <div class="card-badge">拥挤指数：高 | 预算：¥200-350</div>
+              </div>
+              <div class="card-content">
+                <p style="color: var(--text-3); margin-bottom: 1rem;">文化深度游与现代都市体验，马王堆汉墓+现代购物</p>
+                
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--primary);">⏰ 详细时间表</h4>
+                  <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li><strong>09:00-12:00</strong> 🏛️ 湖南省博物馆（马王堆汉墓文物）</li>
+                    <li><strong>12:00-14:00</strong> 🍽️ 午餐：57度湘（湘菜创新料理）</li>
+                    <li><strong>14:00-17:00</strong> 🛍️ 长沙IFS国金中心购物</li>
+                    <li><strong>17:00-18:30</strong> ☕ IFS下午茶时光</li>
+                    <li><strong>18:30-20:00</strong> 🌶️ 晚餐：炊烟时代（网红湘菜）</li>
+                    <li><strong>20:00-21:30</strong> 🚢 湘江夜游（杜甫江阁码头出发）</li>
+                    <li><strong>21:30+</strong> 🌃 橘子洲烟花（周六有烟花秀）</li>
+                  </ul>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--success);">🏺 博物馆镇馆之宝</h4>
+                  <div style="display: grid; gap: 0.75rem;">
+                    <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                      <h5 style="margin: 0 0 0.25rem;">辛追夫人千年不腐古尸</h5>
+                      <p style="margin: 0; font-size: 0.875rem;">西汉长沙国丞相夫人，保存完好的古尸，震惊世界的考古发现</p>
+                    </div>
+                    <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                      <h5 style="margin: 0 0 0.25rem;">T形帛画</h5>
+                      <p style="margin: 0; font-size: 0.875rem;">中国最早的彩绘帛画，描绘古代人对天堂和地府的想象</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--accent);">🎆 湘江夜游攻略</h4>
+                  <ul class="list">
+                    <li><strong>最佳路线</strong>：杜甫江阁→橘子洲→岳麓山，全程1小时</li>
+                    <li><strong>票价参考</strong>：¥80-120/人，含茶水小食</li>
+                    <li><strong>拍照机位</strong>：船头甲板，橘子洲大桥最佳</li>
+                    <li><strong>烟花时间</strong>：每周六20:30-20:50（如遇特殊情况会取消）</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">10/5（Sat）天心阁 + 长沙市井 + 返程</h3>
+                <div class="card-badge">拥挤指数：中 | 预算：¥150-200</div>
+              </div>
+              <div class="card-content">
+                <p style="color: var(--text-3); margin-bottom: 1rem;">最后一日，深度体验长沙市井文化，购买特产</p>
+                
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--primary);">⏰ 详细时间表</h4>
+                  <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li><strong>09:00-11:00</strong> 🏯 天心阁古城墙+长沙简牍博物馆</li>
+                    <li><strong>11:00-12:30</strong> 🛍️ 黄兴路步行街，购买湖南特产</li>
+                    <li><strong>12:30-14:00</strong> 🍜 午餐：老字号玉楼东（百年湘菜）</li>
+                    <li><strong>14:00-15:30</strong> ☕ 茶颜悦色总店+周边文创</li>
+                    <li><strong>15:30-17:00</strong> 🎭 最后逛街或酒店休息</li>
+                    <li><strong>17:00+</strong> ✈️ 前往机场/高铁站返程</li>
+                  </ul>
+                </div>
+
+                <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                  <h4 style="margin: 0 0 0.5rem; color: var(--success);">🎁 长沙特产清单</h4>
+                  <ul class="list">
+                    <li><strong>臭豆腐</strong>：火宫殿、黑色经典真空包装</li>
+                    <li><strong>槟榔</strong>：皇爷、口味王品牌（注意航空限制）</li>
+                    <li><strong>湘绣</strong>：精美手工艺品，适合收藏</li>
+                    <li><strong>茶颜悦色周边</strong>：帆布包、杯子等文创产品</li>
+                    <li><strong>湖南腊肉</strong>：真空包装，可带上飞机</li>
+                    <li><strong>湘莲</strong>：湘潭特产，营养丰富</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 湘菜美食 -->
+    <section class="section" id="food">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🌶️ 湘菜美食</h2>
+          <p class="section-subtitle">长沙人的灵魂美食，从街头小吃到高端湘菜</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; margin-bottom: 1.5rem;">
+            <div class="card-content">
+              <h3 style="margin: 0 0 1rem; font-size: 1.5rem;">🔥 湘菜攻略手册</h3>
+              <p style="margin: 0; opacity: 0.9;">湘菜以"辣"著称，但绝不仅仅是辣，更有麻、鲜、香、嫩。长沙人说"怕不辣"，这里有最地道的湘菜体验...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-responsive">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🍛 经典湘菜必点</h3>
+              <div class="card-badge">人均 ¥80–150</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🏆 殿堂级湘菜</h4>
+                <div style="display: grid; gap: 0.75rem;">
+                  <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                    <h5 style="margin: 0 0 0.25rem;">毛氏红烧肉 ⭐⭐⭐⭐⭐</h5>
+                    <p style="margin: 0; font-size: 0.875rem;">📍 毛家饭店 | 💰 ¥48/份<br>
+                    🏆 <strong>特色</strong>：肥而不腻，入口即化，毛主席最爱<br>
+                    💡 <strong>秘诀</strong>：红糖上色，文火慢炖2小时</p>
+                  </div>
+                  
+                  <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                    <h5 style="margin: 0 0 0.25rem;">剁椒鱼头 ⭐⭐⭐⭐⭐</h5>
+                    <p style="margin: 0; font-size: 0.875rem;">📍 费大厨辣椒炒肉 | 💰 ¥68/份<br>
+                    🏆 <strong>特色</strong>：鱼肉鲜嫩，剁椒香辣，卖相极佳<br>
+                    💡 <strong>吃法</strong>：先喝汤，再吃鱼肉，最后蘸剁椒</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--accent);">🌶️ 湘菜辣度指南</h4>
+                <ul class="list">
+                  <li><strong>微辣</strong>：口水鸡、糖醋排骨（适合不能吃辣的人）</li>
+                  <li><strong>中辣</strong>：辣椒炒肉、麻辣豆腐（长沙标准辣度）</li>
+                  <li><strong>特辣</strong>：口味虾、变态辣鸡翅（挑战极限）</li>
+                  <li><strong>变态辣</strong>：变态辣烤鱼（本地人都要小心）</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🦐 长沙宵夜文化</h3>
+              <div class="card-badge">人均 ¥50–100 | 21:00-03:00</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🔥 口味虾传说</h4>
+                <div style="border-left: 3px solid var(--accent); padding-left: 1rem;">
+                  <p><strong>文和友老长沙龙虾馆</strong></p>
+                  <p>📍 解放西路188号 | 📞 0731-82683737<br>
+                  💰 口味虾¥58/斤 | ⏰ 营业至凌晨3点<br>
+                  🏆 <strong>招牌</strong>：口味虾、蒜蓉虾、十三香小龙虾<br>
+                  💡 <strong>点餐秘籍</strong>：提前1小时排队取号，现场等候</p>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--warning);">🍺 宵夜文化密码</h4>
+                <ul class="list">
+                  <li><strong>长沙宵夜时间</strong>：21:00开始，凌晨2点最热闹</li>
+                  <li><strong>必点组合</strong>：口味虾+冰啤酒+臭豆腐</li>
+                  <li><strong>社交礼仪</strong>：剥虾要用手，纸巾管够</li>
+                  <li><strong>解辣神器</strong>：牛奶、酸梅汤、冰粉</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🥟 长沙小吃地图</h3>
+              <div class="card-badge">人均 ¥10–30</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🏮 火宫殿小吃王国</h4>
+                <div style="display: grid; gap: 0.75rem;">
+                  <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                    <h5 style="margin: 0 0 0.25rem;">臭豆腐 👑</h5>
+                    <p style="margin: 0; font-size: 0.875rem;">💰 ¥8-12/份 | 🏆 外焦内嫩，臭中有香<br>
+                    💡 <strong>吃法</strong>：蘸辣椒水，一口一个，趁热吃</p>
+                  </div>
+                  
+                  <div style="border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 0.5rem;">
+                    <h5 style="margin: 0 0 0.25rem;">糖油粑粑 🍯</h5>
+                    <p style="margin: 0; font-size: 0.875rem;">💰 ¥5-8/份 | 🏆 外酥内糯，甜而不腻<br>
+                    💡 <strong>最佳时间</strong>：刚出锅时最香，要小心烫嘴</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--success);">📍 小吃街推荐</h4>
+                <ul class="list">
+                  <li><strong>坡子街</strong>：火宫殿总店，最正宗的长沙小吃</li>
+                  <li><strong>太平老街</strong>：仿古建筑，文化氛围浓厚</li>
+                  <li><strong>都正街</strong>：本地人聚集地，价格亲民</li>
+                  <li><strong>黄兴路步行街</strong>：游客集中，选择丰富</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🧋 茶颜悦色王国</h3>
+              <div class="card-badge">人均 ¥15–25</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">👑 长沙独家奶茶</h4>
+                <div style="border-left: 3px solid var(--accent); padding-left: 1rem;">
+                  <p><strong>茶颜悦色（五一广场店）</strong></p>
+                  <p>📍 五一大道300号 | 💰 ¥12-20/杯<br>
+                  🏆 <strong>招牌</strong>：幽兰拿铁、声声乌龙、桂花弄<br>
+                  💡 <strong>长沙特色</strong>：全国只有长沙有，必须打卡</p>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--accent);">🎯 点单攻略</h4>
+                <ul class="list">
+                  <li><strong>新手必点</strong>：幽兰拿铁（招牌），奶茶界的白月光</li>
+                  <li><strong>进阶选择</strong>：声声乌龙，茶香浓郁</li>
+                  <li><strong>颜值担当</strong>：桂花弄，颜值和口感兼备</li>
+                  <li><strong>省钱技巧</strong>：买5送1活动，经常有优惠</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 必游景点 -->
+    <section class="section" id="attractions">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🏮 必游景点</h2>
+          <p class="section-subtitle">长沙经典与小众景点，深度体验星城魅力</p>
+        </div>
+
+        <div class="grid grid-responsive">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🍊 橘子洲头</h3>
+              <div class="card-badge">免费 | 建议2-3小时</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">📝 景点详情</h4>
+                <p><strong>地址</strong>：岳麓区橘子洲头2号<br>
+                <strong>开放时间</strong>：全天开放<br>
+                <strong>交通</strong>：地铁2号线橘子洲站<br>
+                <strong>亮点</strong>：毛泽东青年艺术雕塑、湘江风光、橘园</p>
+              </div>
+              <ul class="list">
+                <li><strong>最佳游览路线</strong>：地铁站→观光车→毛泽东雕塑→步行返回</li>
+                <li><strong>拍照机位</strong>：雕塑正面、湘江大桥背景、橘园小径</li>
+                <li><strong>文化价值</strong>：《沁园春·长沙》创作地，革命圣地</li>
+                <li><strong>特殊活动</strong>：每年国庆有橘子洲烟花表演</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">⛰️ 岳麓山风景区</h3>
+              <div class="card-badge">免费 | 建议半天</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🏛️ 千年学府</h4>
+                <p><strong>岳麓书院</strong>：中国四大书院之一，朱熹、张栻讲学之地<br>
+                <strong>门票</strong>：¥50/人 | <strong>学生票</strong>：¥25/人<br>
+                <strong>开放时间</strong>：07:30-18:00</p>
+              </div>
+              <ul class="list">
+                <li><strong>经典路线</strong>：南大门→岳麓书院→爱晚亭→山顶→索道下山</li>
+                <li><strong>文化看点</strong>："惟楚有材，于斯为盛"门联</li>
+                <li><strong>自然美景</strong>：秋季红叶，春季樱花</li>
+                <li><strong>登山贴士</strong>：穿舒适运动鞋，带水和小食</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏺 湖南省博物馆</h3>
+              <div class="card-badge">免费预约 | 建议3小时</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🎫 参观信息</h4>
+                <p><strong>地址</strong>：开福区东风路50号<br>
+                <strong>预约</strong>：微信公众号"湖南省博物馆"<br>
+                <strong>开放时间</strong>：09:00-17:00（周一闭馆）<br>
+                <strong>交通</strong>：地铁1号线文昌阁站</p>
+              </div>
+              <ul class="list">
+                <li><strong>镇馆之宝</strong>：辛追夫人千年古尸、T形帛画</li>
+                <li><strong>马王堆汉墓</strong>：世界考古史上的重大发现</li>
+                <li><strong>参观路线</strong>：一楼长沙历史→二楼马王堆→三楼青铜器</li>
+                <li><strong>预约技巧</strong>：提前3天预约，上午场次较好</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏯 天心阁</h3>
+              <div class="card-badge">¥32/人 | 建议1-2小时</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🏮 古城标志</h4>
+                <p><strong>历史</strong>：明代城墙遗址，长沙古城的象征<br>
+                <strong>地址</strong>：天心区天心路17号<br>
+                <strong>开放时间</strong>：08:00-18:00</p>
+              </div>
+              <ul class="list">
+                <li><strong>建筑特色</strong>：明清建筑风格，三层楼阁</li>
+                <li><strong>历史价值</strong>：太平天国、文夕大火历史见证</li>
+                <li><strong>登楼观景</strong>：俯瞰长沙城区全貌</li>
+                <li><strong>周边景点</strong>：白沙井、贾谊故居</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实用攻略 -->
+    <section class="section" id="tips">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">💡 实用攻略</h2>
+          <p class="section-subtitle">长沙旅行必备信息，本地人不外传的秘籍</p>
+        </div>
+
+        <div class="grid grid-responsive">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🚇 交通攻略</h3>
+              <div class="card-badge">地铁日票¥18</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🗺️ 地铁路线精华</h4>
+                <ul class="list">
+                  <li><strong>1号线</strong>：开福寺→五一广场→黄土岭（主城区南北线）</li>
+                  <li><strong>2号线</strong>：光达→橘子洲→望城坡（包含主要景点）</li>
+                  <li><strong>3号线</strong>：山塘→广生→龙头铺（连接高铁站）</li>
+                  <li><strong>4号线</strong>：罐子岭→杜家坪→光明（东西向主线）</li>
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--accent);">🚗 其他交通方式</h4>
+                <ul class="list">
+                  <li><strong>磁浮快线</strong>：机场↔高铁南站，20分钟，¥20</li>
+                  <li><strong>打车软件</strong>：滴滴、T3出行（长沙本土）</li>
+                  <li><strong>共享单车</strong>：美团、哈啰，市区覆盖率高</li>
+                  <li><strong>公交车</strong>：扫码乘车，1-2元/次</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🌡️ 天气与穿搭</h3>
+              <div class="card-badge">10月气温18-26°C</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">👕 穿衣指南</h4>
+                <ul class="list">
+                  <li><strong>白天</strong>：长袖T恤+薄外套，方便穿脱</li>
+                  <li><strong>晚上</strong>：加一件薄外套或卫衣</li>
+                  <li><strong>下雨天</strong>：准备雨伞，长沙秋雨较多</li>
+                  <li><strong>舒适鞋</strong>：步行较多，选择舒适运动鞋</li>
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--warning);">☔ 天气应对</h4>
+                <ul class="list">
+                  <li><strong>秋雨绵绵</strong>：常备雨具，选择有遮挡的景点</li>
+                  <li><strong>温差变化</strong>：早晚温差大，洋葱式穿搭</li>
+                  <li><strong>空气湿度</strong>：较高，注意防潮防霉</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">💰 消费与支付</h3>
+              <div class="card-badge">日均消费¥200-400</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--success);">💵 消费水平</h4>
+                <ul class="list">
+                  <li><strong>住宿</strong>：经济型¥200-400，商务型¥400-800</li>
+                  <li><strong>餐饮</strong>：小吃¥10-30，正餐¥50-150</li>
+                  <li><strong>交通</strong>：地铁¥2-6，打车¥15-40</li>
+                  <li><strong>景点</strong>：多数免费，收费景点¥30-80</li>
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--accent);">📱 支付方式</h4>
+                <ul class="list">
+                  <li><strong>移动支付</strong>：微信、支付宝覆盖率100%</li>
+                  <li><strong>银行卡</strong>：主要商场和餐厅支持</li>
+                  <li><strong>现金</strong>：小摊贩可能需要，备少量现金</li>
+                  <li><strong>优惠券</strong>：大众点评、美团有餐饮优惠</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🗣️ 长沙话速成</h3>
+              <div class="card-badge">融入本地文化</div>
+            </div>
+            <div class="card-content">
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--primary);">🎯 常用长沙话</h4>
+                <ul class="list">
+                  <li><strong>"得劲"</strong> = 很好、很棒</li>
+                  <li><strong>"巴适"</strong> = 舒服、合适</li>
+                  <li><strong>"晓得不"</strong> = 知道吗</li>
+                  <li><strong>"莫搞"</strong> = 别开玩笑</li>
+                  <li><strong>"蛮好"</strong> = 很好（万能回复）</li>
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-2); padding: 1rem; border-radius: 0.5rem;">
+                <h4 style="margin: 0 0 0.5rem; color: var(--accent);">🌶️ 湘菜专用词</h4>
+                <ul class="list">
+                  <li><strong>"冒辣"</strong> = 不辣（点餐时说）</li>
+                  <li><strong>"有味"</strong> = 有辣味（长沙话的有味）</li>
+                  <li><strong>"过瘾"</strong> = 够辣够爽</li>
+                  <li><strong>"回味"</strong> = 越吃越想吃</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 相册画廊 -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">📸 相册画廊</h2>
+          <p class="section-subtitle">长沙美景实拍，激发你的旅行灵感</p>
+        </div>
+
+        <div class="grid grid-responsive">
+          <div class="card">
+            <img style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" 
+                 src="https://images.unsplash.com/photo-1555589745-f8ec4405f72c?q=80&w=1200&auto=format&fit=crop" 
+                 alt="橘子洲头毛泽东雕塑" loading="lazy">
+            <div class="card-content">
+              <h3 style="margin: 0 0 0.5rem;">橘子洲头·青年毛泽东</h3>
+              <p style="color: var(--text-3); font-size: 0.875rem;">湘江北去，橘子洲头，伟人雕塑气势磅礴</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" 
+                 src="https://images.unsplash.com/photo-1578575563698-0fc91b4d84d8?q=80&w=1200&auto=format&fit=crop" 
+                 alt="岳麓书院" loading="lazy">
+            <div class="card-content">
+              <h3 style="margin: 0 0 0.5rem;">岳麓书院·千年学府</h3>
+              <p style="color: var(--text-3); font-size: 0.875rem;">惟楚有材，于斯为盛，千年书香传承</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" 
+                 src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?q=80&w=1200&auto=format&fit=crop" 
+                 alt="长沙夜景" loading="lazy">
+            <div class="card-content">
+              <h3 style="margin: 0 0 0.5rem;">星城夜景·湘江两岸</h3>
+              <p style="color: var(--text-3); font-size: 0.875rem;">华灯初上，湘江夜景如梦如幻</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img style="width: 100%; height: 200px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 1rem;" 
+                 src="https://images.unsplash.com/photo-1496412705862-e0fed392d176?q=80&w=1200&auto=format&fit=crop" 
+                 alt="湘菜美食" loading="lazy">
+            <div class="card-content">
+              <h3 style="margin: 0 0 0.5rem;">湘菜美食·辣椒炒肉</h3>
+              <p style="color: var(--text-3); font-size: 0.875rem;">地道湘菜，香辣诱人，长沙人的灵魂</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align: center; color: var(--text-3); margin-top: 2rem;">
+          图片来源：Unsplash（仅作旅行灵感参考）
+        </p>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer style="background: var(--bg-2); padding: 2rem 0; margin-top: 4rem;">
+      <div class="container">
+        <div style="text-align: center;">
+          <p style="color: var(--text-3); margin-bottom: 1rem;">
+            Made with ❤️ for 长沙 · 星城美食与文化之旅 · 10.2–10.5
+          </p>
+          <p style="color: var(--text-3); font-size: 0.875rem;">
+            旅行提示：长沙湘菜较辣，不能吃辣的游客可选择微辣或不辣菜品。橘子洲、岳麓山步行较多，建议穿舒适运动鞋。
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 浮动操作按钮 -->
+  <div class="fab-container">
+    <button class="fab fab-secondary" id="copyPlan" title="复制当日计划">
+      📋
+    </button>
+    <button class="fab fab-secondary" id="printPage" title="打印页面">
+      🖨️
+    </button>
+    <button class="fab" id="backTop" title="回到顶部">
+      ↑
+    </button>
+  </div>
+
+  <script>
+    // 长沙旅行攻略应用
+    class ChangshaTravelApp {
+      constructor() {
+        this.init();
+      }
+
+      async init() {
+        await this.initTheme();
+        this.initNavigation();
+        this.initSearch();
+        this.initFloatingButtons();
+        this.initDateAndBrief();
+        this.initAnimations();
+        this.hideLoading();
+      }
+
+      // 主题切换
+      initTheme() {
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const currentTheme = localStorage.getItem('changsha-theme') || 'dark';
+        
+        document.body.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+          const newTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.body.setAttribute('data-theme', newTheme);
+          localStorage.setItem('changsha-theme', newTheme);
+          themeIcon.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+          
+          // 主题切换动画
+          document.body.style.transition = 'all 0.3s ease';
+          setTimeout(() => {
+            document.body.style.transition = '';
+          }, 300);
+        });
+      }
+
+      // 导航功能
+      initNavigation() {
+        const navbar = document.getElementById('navbar');
+        
+        // 滚动效果
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              const scrollTop = window.pageYOffset;
+              
+              if (scrollTop > 100) {
+                navbar.classList.add('scrolled');
+              } else {
+                navbar.classList.remove('scrolled');
+              }
+              
+              this.updateActiveNavLink();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+      }
+
+      updateActiveNavLink() {
+        const sections = ['itinerary', 'food', 'attractions', 'tips', 'gallery'];
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        let current = '';
+        sections.forEach(sectionId => {
+          const section = document.getElementById(sectionId);
+          if (section) {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+              current = sectionId;
+            }
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      // 搜索功能
+      initSearch() {
+        const searchInput = document.getElementById('searchInput');
+        let searchTimeout;
+        
+        searchInput.addEventListener('input', (e) => {
+          clearTimeout(searchTimeout);
+          const query = e.target.value.toLowerCase().trim();
+          
+          searchTimeout = setTimeout(() => {
+            this.performSearch(query);
+          }, 300);
+        });
+      }
+
+      performSearch(query) {
+        const cards = document.querySelectorAll('.card');
+        
+        if (!query) {
+          cards.forEach(card => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          });
+          return;
+        }
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(query)) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+            card.style.border = '1px solid var(--primary)';
+          } else {
+            card.style.opacity = '0.3';
+            card.style.transform = 'translateY(10px)';
+            card.style.border = '';
+          }
+        });
+      }
+
+      // 浮动按钮
+      initFloatingButtons() {
+        const backTop = document.getElementById('backTop');
+        const printPage = document.getElementById('printPage');
+        const copyPlan = document.getElementById('copyPlan');
+
+        backTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        printPage.addEventListener('click', () => {
+          window.print();
+        });
+
+        copyPlan.addEventListener('click', () => {
+          this.copyCurrentDayPlan();
+        });
+
+        // 显示/隐藏浮动按钮
+        window.addEventListener('scroll', () => {
+          const fabContainer = document.querySelector('.fab-container');
+          if (window.pageYOffset > 300) {
+            fabContainer.style.opacity = '1';
+            fabContainer.style.transform = 'translateY(0)';
+          } else {
+            fabContainer.style.opacity = '0';
+            fabContainer.style.transform = 'translateY(20px)';
+          }
+        });
+      }
+
+      copyCurrentDayPlan() {
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const viewportCenter = window.innerHeight / 2 + window.scrollY;
+        
+        let closestItem = null;
+        let closestDistance = Infinity;
+
+        timelineItems.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const itemCenter = rect.top + window.scrollY + rect.height / 2;
+          const distance = Math.abs(itemCenter - viewportCenter);
+          
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestItem = item;
+          }
+        });
+
+        if (closestItem) {
+          const title = closestItem.querySelector('.card-title').textContent;
+          const items = Array.from(closestItem.querySelectorAll('.list li')).map(li => `• ${li.textContent}`);
+          const text = `${title}\n\n${items.join('\n')}\n\n— 长沙行程（10.2–10.5）`;
+          
+          navigator.clipboard.writeText(text).then(() => {
+            this.showToast('已复制当日计划到剪贴板 ✅');
+          }).catch(() => {
+            this.showToast('复制失败，请手动选择文本 ❌');
+          });
+        }
+      }
+
+      // 日期和简报
+      initDateAndBrief() {
+        const currentDate = document.getElementById('currentDate');
+        const todayBrief = document.getElementById('todayBrief');
+        const holidayMode = document.getElementById('holidayMode');
+
+        const now = new Date();
+        currentDate.textContent = now.toLocaleDateString('zh-CN', {
+          month: 'long',
+          day: 'numeric',
+          weekday: 'short'
+        });
+
+        const updateBrief = () => {
+          const m = now.getMonth() + 1;
+          const d = now.getDate();
+          const dateMap = {
+            '10-2': '抵达长沙，入住万怡，夜游太平老街',
+            '10-3': '橘子洲头+岳麓山，换住希尔顿',
+            '10-4': '湖南省博物馆+IFS+湘江夜游',
+            '10-5': '天心阁+市井文化+返程'
+          };
+
+          const key = `${m}-${d}`;
+          const base = dateMap[key] || '查看完整长沙行程安排';
+          const tip = holidayMode.checked ? '（节日模式：各节点预留 +30 分钟，避开人流高峰）' : '';
+          
+          todayBrief.textContent = `今日建议：${base}${tip}`;
+        };
+
+        updateBrief();
+        holidayMode.addEventListener('change', updateBrief);
+      }
+
+      // 动画效果
+      initAnimations() {
+        // 交叉观察器用于入场动画
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-in');
+            }
+          });
+        }, observerOptions);
+
+        // 为卡片添加入场动画
+        document.querySelectorAll('.card, .timeline-item').forEach((el, index) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(30px)';
+          el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+          
+          observer.observe(el);
+        });
+
+        // 添加动画类
+        const style = document.createElement('style');
+        style.textContent = `
+          .animate-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      // 显示提示
+      showToast(message) {
+        // 移除现有的 toast
+        const existingToast = document.querySelector('.toast');
+        if (existingToast) {
+          existingToast.remove();
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        toast.style.cssText = `
+          position: fixed;
+          bottom: 120px;
+          right: 2rem;
+          background: var(--glass);
+          color: var(--text-1);
+          padding: 1rem 1.5rem;
+          border-radius: 0.75rem;
+          border: 1px solid var(--glass-border);
+          backdrop-filter: blur(20px);
+          box-shadow: var(--shadow-lg);
+          z-index: 1000;
+          transform: translateX(100%);
+          transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          font-weight: 500;
+          white-space: nowrap;
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // 入场动画
+        requestAnimationFrame(() => {
+          toast.style.transform = 'translateX(0)';
+        });
+        
+        // 自动移除
+        setTimeout(() => {
+          toast.style.transform = 'translateX(100%)';
+          setTimeout(() => {
+            if (toast.parentNode) {
+              toast.remove();
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // 隐藏加载动画
+      hideLoading() {
+        setTimeout(() => {
+          const loading = document.getElementById('loading');
+          loading.classList.add('fade-out');
+          setTimeout(() => {
+            loading.style.display = 'none';
+          }, 500);
+        }, 800);
+      }
+    }
+
+    // 初始化应用
+    document.addEventListener('DOMContentLoaded', () => {
+      new ChangshaTravelApp();
+    });
+
+    // 性能优化
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            if (img.dataset.src) {
+              img.src = img.dataset.src;
+              img.removeAttribute('data-src');
+            }
+            imageObserver.unobserve(img);
+          }
+        });
+      });
+
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        imageObserver.observe(img);
+      });
+    }
+
+    // 错误处理
+    window.addEventListener('error', (e) => {
+      console.error('应用错误:', e.error);
+    });
+  </script>
+</body>
+</html>
